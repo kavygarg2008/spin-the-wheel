@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Four Purusharthas — Spin the Wheel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #381813;
+    --ink-soft: #5c2e22;
+    --gold-bright: #fff3b8;
+    --gold-mid: #e6a83e;
+    --gold-deep: #945218;
+    --maroon-dark: #4b1216;
+    --maroon-light: #721f25;
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    margin: 0;
+    min-height: 100%;
+    overflow-x: hidden;
+    font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+    color: var(--ink);
+    background: #c8946e;
+  }
+
+  body {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background:
+      radial-gradient(ellipse 68% 54% at 50% 42%, rgba(255, 241, 210, 0.96) 0%, rgba(235, 194, 155, 0.9) 48%, rgba(176, 121, 86, 0.98) 100%),
+      linear-gradient(180deg, #b8815b 0%, #e5be96 45%, #c5906a 78%, #d8ae87 100%);
+  }
+
+  /* Glossy marble / stone temple floor at bottom */
+  .temple-floor {
+    position: fixed;
+    left: -5%;
+    right: -5%;
+    bottom: 0;
+    height: 175px;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 55% 40% at 50% 15%, rgba(255, 236, 192, 0.72) 0%, rgba(255, 224, 174, 0.25) 55%, transparent 85%),
+      linear-gradient(180deg, rgba(168, 114, 78, 0.45) 0%, rgba(218, 178, 142, 0.88) 14%, rgba(186, 138, 102, 0.94) 52%, rgba(145, 98, 68, 0.98) 100%);
+    border-top: 2px solid rgba(255, 232, 189, 0.55);
+    box-shadow: inset 0 12px 28px rgba(255, 240, 204, 0.45);
+  }
+
+  .temple-floor::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0.24;
+    background-image:
+      linear-gradient(12deg, transparent 42%, rgba(255, 246, 224, 0.65) 49%, transparent 54%),
+      linear-gradient(-8deg, transparent 30%, rgba(120, 74, 46, 0.35) 50%, transparent 66%);
+  }
+
+  /* Temple scalloped archway pillars on left & right */
+  .temple-arch-svg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.62;
+  }
+
+  /* Subtle giant mandala watermark centered behind wheel */
+  .mandala-bg {
+    position: fixed;
+    left: 50%;
+    top: 47%;
+    width: min(860px, 112vw);
+    height: min(860px, 112vw);
+    transform: translate(-50%, -50%);
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.32;
+    animation: slowMandala 110s linear infinite;
+  }
+
+  @keyframes slowMandala {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+  }
+
+  /* Hanging green vines at top corners */
+  .vines-corner {
+    position: fixed;
+    top: -6px;
+    width: clamp(120px, 18vw, 245px);
+    height: clamp(220px, 34vw, 410px);
+    z-index: 3;
+    pointer-events: none;
+    filter: drop-shadow(0 4px 6px rgba(48, 28, 16, 0.32));
+  }
+  .vines-corner.left { left: -6px; }
+  .vines-corner.right { right: -6px; transform: scaleX(-1); }
+
+  /* Floating golden sparkles */
+  .sparkles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    overflow: hidden;
+  }
+  .sparkles span {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fffbe0 0%, #ffd978 55%, transparent 100%);
+    box-shadow: 0 0 10px 2px rgba(255, 232, 148, 0.85);
+    animation: twinkle var(--dur, 4s) ease-in-out infinite alternate;
+    animation-delay: var(--del, 0s);
+  }
+  @keyframes twinkle {
+    0% { opacity: 0.25; transform: scale(0.75) translateY(0px); }
+    100% { opacity: 0.95; transform: scale(1.25) translateY(-8px); }
+  }
+
+  /* Bottom-left & bottom-right lush lotus plants */
+  .lotus-plant {
+    position: fixed;
+    bottom: 18px;
+    width: clamp(145px, 22vw, 285px);
+    height: clamp(145px, 22vw, 285px);
+    z-index: 2;
+    pointer-events: none;
+    filter: drop-shadow(0 8px 12px rgba(56, 30, 18, 0.42));
+  }
+  .lotus-plant.left { left: -18px; }
+  .lotus-plant.right { right: -18px; transform: scaleX(-1); }
+
+  /* Main layout container */
+  main {
+    position: relative;
+    z-index: 4;
+    width: min(980px, 100%);
+    padding: 12px 14px 32px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  /* Ornate scalloped/lobed golden-cream header plaque */
+  .header-plaque-wrap {
+    position: relative;
+    width: min(740px, 95vw);
+    margin: 0 auto 8px;
+    filter: drop-shadow(0 8px 16px rgba(74, 41, 20, 0.34));
+  }
+
+  .plaque-svg-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+  }
+
+  .header-content {
+    position: relative;
+    z-index: 1;
+    padding: 14px 34px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .title-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(10px, 2.5vw, 26px);
+    width: 100%;
+  }
+
+  .plaque-lotus {
+    width: clamp(46px, 8.5vw, 84px);
+    height: auto;
+    flex-shrink: 0;
+    opacity: 0.92;
+  }
+
+  h1 {
+    margin: 0;
+    font-weight: 700;
+    font-style: italic;
+    font-size: clamp(30px, 5.2vw, 56px);
+    line-height: 0.96;
+    letter-spacing: -0.5px;
+    color: #3a1914;
+    text-shadow: 0 1px 0 rgba(255, 248, 224, 0.9);
+  }
+
+  h1 span {
+    display: block;
+    font-size: 0.96em;
+    margin-top: 2px;
+  }
+
+  .subtitle-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 7px;
+    width: min(540px, 88%);
+  }
+
+  .subtitle-row::before,
+  .subtitle-row::after {
+    content: "";
+    flex: 1;
+    height: 1.5px;
+    background: linear-gradient(90deg, transparent, #b87e34, transparent);
+  }
+
+  .subtitle-row p {
+    margin: 0;
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(14px, 2.2vw, 21px);
+    color: #4d231a;
+    white-space: nowrap;
+  }
+
+  /* Wheel & Pedestal Stage */
+  .wheel-stage {
+    position: relative;
+    width: min(610px, 90vw);
+    margin: 6px auto 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .wheel-assembly {
+    position: relative;
+    width: min(535px, 83vw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    padding: 15px;
+    background:
+      conic-gradient(
+        from 20deg,
+        #fff0ac 0deg,
+        #b96f21 42deg,
+        #ffe48d 88deg,
+        #8c4916 135deg,
+        #ffea9f 182deg,
+        #a85d1d 226deg,
+        #ffe48b 274deg,
+        #8a4816 318deg,
+        #fff0ac 360deg
+      );
+    box-shadow:
+      0 18px 28px rgba(66, 33, 16, 0.55),
+      0 0 36px rgba(255, 223, 128, 0.45),
+      inset 0 0 0 3px #fff2ba,
+      inset 0 0 0 8px #965219,
+      inset 0 0 16px rgba(255, 236, 158, 0.9);
+    z-index: 2;
+  }
+
+  .wheel-assembly::before {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    border: 2.5px solid #fff0af;
+    box-shadow: 0 0 10px rgba(255, 232, 146, 0.85), inset 0 0 8px rgba(255, 232, 146, 0.85);
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  #wheelCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    position: relative;
+    z-index: 1;
+    cursor: pointer;
+  }
+
+  /* 24 Glowing Gold Bulbs around the outer metallic bezel */
+  .rim-bulbs {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  .rim-bulbs i {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: clamp(8px, 1.6vw, 11px);
+    height: clamp(8px, 1.6vw, 11px);
+    margin-left: calc(clamp(8px, 1.6vw, 11px) / -2);
+    margin-top: calc(clamp(8px, 1.6vw, 11px) / -2);
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffffff 15%, #fff0a6 52%, #e69c2c 100%);
+    box-shadow:
+      0 0 8px 3px rgba(255, 224, 118, 0.95),
+      0 0 18px 5px rgba(255, 204, 84, 0.72);
+    transform: rotate(calc(var(--idx) * 15deg)) translateY(calc(-1 * var(--bulb-r, 259px)));
+    animation: bulbPulse 2.4s ease-in-out infinite alternate;
+    animation-delay: calc(var(--idx) * 0.1s);
+  }
+
+  @keyframes bulbPulse {
+    0% { filter: brightness(0.92); }
+    100% { filter: brightness(1.22); }
+  }
+
+  /* Golden Teardrop Pointer centered at top */
+  .top-pointer {
+    position: absolute;
+    left: 50%;
+    top: clamp(-24px, -3.8vw, -16px);
+    transform: translateX(-50%);
+    width: clamp(46px, 8.2vw, 62px);
+    height: clamp(66px, 11.5vw, 88px);
+    z-index: 8;
+    pointer-events: none;
+    filter: drop-shadow(0 6px 6px rgba(68, 34, 12, 0.55));
+    transform-origin: 50% 24%;
+  }
+
+  .top-pointer.tick {
+    animation: pointerTick 0.14s ease-out;
+  }
+
+  @keyframes pointerTick {
+    0% { transform: translateX(-50%) rotate(0deg); }
+    45% { transform: translateX(-50%) rotate(-14deg); }
+    100% { transform: translateX(-50%) rotate(0deg); }
+  }
+
+  /* Center Glowing Circular SPIN Button */
+  .center-spin-btn {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    width: clamp(78px, 14.5vw, 108px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 4px solid #fff0aa;
+    background: radial-gradient(circle at 36% 28%, #fff7ca 0%, #f3be53 45%, #c77b24 85%, #995316 100%);
+    box-shadow:
+      0 0 0 3px #9e5b1c,
+      0 0 0 6px #f6cf78,
+      0 0 22px 6px rgba(255, 224, 120, 0.85),
+      inset 0 3px 8px rgba(255, 255, 230, 0.9),
+      inset 0 -4px 8px rgba(132, 66, 16, 0.55);
+    color: #3f1a12;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 700;
+    font-size: clamp(19px, 3.4vw, 28px);
+    letter-spacing: 0.8px;
+    cursor: pointer;
+    z-index: 7;
+    transition: transform 0.16s ease, filter 0.16s ease;
+  }
+
+  .center-spin-btn:hover:not(:disabled) {
+    filter: brightness(1.08);
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+
+  .center-spin-btn:active:not(:disabled) {
+    transform: translate(-50%, -48%) scale(0.97);
+  }
+
+  .center-spin-btn:disabled {
+    cursor: wait;
+  }
+
+  /* Stepped Circular Golden Pedestal Base */
+  .pedestal-base {
+    position: relative;
+    width: min(560px, 88vw);
+    height: clamp(44px, 7.2vw, 58px);
+    margin-top: -18px;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .pedestal-tier-top {
+    position: absolute;
+    left: 7%;
+    right: 7%;
+    top: 2px;
+    height: 56%;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #fff1ba 0%, #e1a444 45%, #9a581d 100%);
+    border: 2.5px solid #fff0ad;
+    box-shadow: 0 5px 10px rgba(62, 30, 14, 0.45), inset 0 2px 5px #fff7cf;
+  }
+
+  .pedestal-tier-bottom {
+    position: absolute;
+    left: 1%;
+    right: 1%;
+    bottom: 0;
+    height: 66%;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #f3c874 0%, #b7722b 52%, #6d3a16 100%);
+    border: 2.5px solid #f7d588;
+    box-shadow:
+      0 12px 20px rgba(48, 22, 10, 0.55),
+      inset 0 3px 6px rgba(255, 241, 184, 0.85);
+  }
+
+  /* Maroon Pill-Shaped CTA Button */
+  .cta-spin-btn {
+    position: relative;
+    margin-top: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(10px, 2vw, 18px);
+    min-width: min(470px, 88vw);
+    padding: 11px 28px;
+    border-radius: 999px;
+    border: 3px solid #f2c86b;
+    background: linear-gradient(180deg, #742127 0%, #521419 52%, #3d0d11 100%);
+    box-shadow:
+      0 0 0 2px #8e521b,
+      0 7px 0 #340b0e,
+      0 13px 22px rgba(48, 20, 14, 0.52),
+      inset 0 1px 4px rgba(255, 228, 162, 0.55);
+    color: #ffe8a8;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-weight: 600;
+    font-size: clamp(20px, 3.4vw, 30px);
+    letter-spacing: 0.3px;
+    cursor: pointer;
+    transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .cta-spin-btn:hover:not(:disabled) {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+  }
+
+  .cta-spin-btn:active:not(:disabled) {
+    transform: translateY(3px);
+    box-shadow:
+      0 0 0 2px #8e521b,
+      0 3px 0 #340b0e,
+      0 7px 14px rgba(48, 20, 14, 0.48),
+      inset 0 1px 4px rgba(255, 228, 162, 0.55);
+  }
+
+  .cta-spin-btn:disabled {
+    opacity: 0.82;
+    cursor: wait;
+  }
+
+  .cta-dash {
+    color: #e4b660;
+    font-style: normal;
+    font-weight: 400;
+    opacity: 0.9;
+  }
+
+  .hand-icon {
+    width: clamp(24px, 3.8vw, 32px);
+    height: clamp(24px, 3.8vw, 32px);
+    flex-shrink: 0;
+  }
+
+  /* Clean Result Card underneath */
+  .result-card {
+    width: min(490px, 90vw);
+    margin-top: 15px;
+    padding: 13px 20px 15px;
+    border-radius: 18px;
+    border: 1.5px solid #d49b4b;
+    background: linear-gradient(180deg, rgba(255, 246, 226, 0.92) 0%, rgba(248, 226, 186, 0.92) 100%);
+    box-shadow:
+      0 8px 20px rgba(64, 34, 18, 0.24),
+      inset 0 0 0 2px rgba(255, 250, 236, 0.85);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+  }
+
+  .result-card.celebrate {
+    transform: translateY(-2px) scale(1.015);
+    box-shadow:
+      0 10px 26px rgba(148, 82, 24, 0.36),
+      0 0 20px rgba(255, 218, 118, 0.55),
+      inset 0 0 0 2px #fff8df;
+  }
+
+  .result-kicker {
+    display: block;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #8b5b34;
+  }
+
+  .result-title {
+    display: block;
+    margin: 3px 0 4px;
+    font-size: clamp(24px, 4vw, 31px);
+    font-weight: 700;
+    font-style: italic;
+    color: #54191e;
+    line-height: 1.1;
+  }
+
+  .result-meaning {
+    display: block;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: clamp(13px, 2vw, 15px);
+    line-height: 1.45;
+    color: #5e3826;
+  }
+
+  /* Full-Screen Confetti & Party Popper Canvas */
+  #confettiCanvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 40;
+  }
+
+  /* Celebratory Zoomed-In Winner Reveal Overlay */
+  .winner-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 35;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: radial-gradient(circle at center, rgba(46, 16, 12, 0.68) 0%, rgba(26, 8, 6, 0.84) 100%);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.35s ease, visibility 0.35s ease;
+  }
+
+  .winner-overlay.active {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .winner-modal {
+    position: relative;
+    width: min(460px, 92vw);
+    padding: 34px 26px 28px;
+    border-radius: 32px;
+    text-align: center;
+    border: 4px solid #f7cf73;
+    background:
+      radial-gradient(circle at 50% 18%, #fffbef 0%, #fae0ad 52%, #e8ba6e 100%);
+    box-shadow:
+      0 0 0 4px #8f5018,
+      0 0 55px 14px rgba(255, 214, 102, 0.65),
+      0 24px 48px rgba(20, 6, 4, 0.72),
+      inset 0 0 24px rgba(255, 248, 220, 0.9);
+    transform: scale(0.25);
+    opacity: 0;
+    transition: transform 0.62s cubic-bezier(0.18, 1.38, 0.38, 1), opacity 0.32s ease;
+  }
+
+  .winner-overlay.active .winner-modal {
+    transform: scale(1);
+    opacity: 1;
+  }
+
+  .winner-close-x {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 2px solid #b97829;
+    background: #fff4d6;
+    color: #54191e;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(64, 30, 12, 0.25);
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+
+  .winner-close-x:hover {
+    transform: scale(1.08);
+    background: #ffe6a8;
+  }
+
+  .winner-badge {
+    display: inline-block;
+    padding: 5px 16px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #742127, #4b1216);
+    border: 1.5px solid #f2c86b;
+    color: #ffe8a8;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    box-shadow: 0 4px 10px rgba(62, 20, 14, 0.35);
+  }
+
+  .winner-emblem-ring {
+    width: 126px;
+    height: 126px;
+    margin: 18px auto 10px;
+    border-radius: 50%;
+    padding: 6px;
+    background: conic-gradient(from 15deg, #fff2b2, #c47722, #ffe794, #8f4b16, #fff2b2);
+    box-shadow:
+      0 8px 20px rgba(92, 48, 16, 0.38),
+      0 0 26px rgba(255, 218, 118, 0.85);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #winnerEmblemCanvas {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    display: block;
+  }
+
+  .winner-name {
+    margin: 4px 0 4px;
+    font-size: clamp(46px, 9vw, 68px);
+    font-weight: 700;
+    font-style: italic;
+    line-height: 0.98;
+    color: #4b1419;
+    text-shadow:
+      0 2px 0 #fff7db,
+      0 6px 18px rgba(186, 114, 32, 0.45);
+    letter-spacing: -0.5px;
+  }
+
+  .winner-sanskrit-sub {
+    font-size: clamp(16px, 2.8vw, 20px);
+    font-style: italic;
+    font-weight: 700;
+    color: #8c4a16;
+    margin-bottom: 12px;
+  }
+
+  .winner-divider {
+    width: 72%;
+    height: 2px;
+    margin: 0 auto 14px;
+    background: linear-gradient(90deg, transparent, #c48431, transparent);
+  }
+
+  .winner-desc {
+    margin: 0 auto 22px;
+    max-width: 370px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: clamp(14px, 2.2vw, 16px);
+    line-height: 1.55;
+    color: #4a2618;
+  }
+
+  .winner-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+  }
+
+  .winner-spin-again {
+    padding: 12px 28px;
+    border-radius: 999px;
+    border: 2.5px solid #f4ca6e;
+    background: linear-gradient(180deg, #742127 0%, #4b1216 100%);
+    color: #ffeaa8;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #2e090c, 0 10px 18px rgba(48, 16, 12, 0.4);
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+
+  .winner-spin-again:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+  }
+
+  .winner-spin-again:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #2e090c;
+  }
+
+  .winner-keep-btn {
+    padding: 12px 22px;
+    border-radius: 999px;
+    border: 2px solid #b8792a;
+    background: rgba(255, 249, 232, 0.85);
+    color: #542218;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.15s ease;
+  }
+
+  .winner-keep-btn:hover {
+    background: #fff4d2;
+  }
+
+  @media (max-width: 560px) {
+    main { padding: 8px 8px 26px; }
+    .header-content { padding: 11px 16px 14px; }
+    .subtitle-row p { white-space: normal; }
+    .wheel-assembly { padding: 11px; }
+    .cta-spin-btn { padding: 10px 16px; }
+    .lotus-plant { width: 128px; height: 128px; bottom: 8px; }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Temple Scalloped Archway Frame -->
+  <svg class="temple-arch-svg" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="archStone" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#a86d48" stop-opacity="0.85"/>
+        <stop offset="50%" stop-color="#f5d7b0" stop-opacity="0.65"/>
+        <stop offset="100%" stop-color="#a86d48" stop-opacity="0.85"/>
+      </linearGradient>
+    </defs>
+    <!-- Outer architectural pillars & scalloped Mughal/temple arch -->
+    <path d="M0,0 L1440,0 L1440,900 L1320,900 L1320,330
+             C1320,285 1285,260 1265,245
+             C1285,215 1265,175 1230,165
+             C1240,130 1205,95 1165,95
+             C1160,55 1115,32 1075,45
+             C1045,12 990,12 960,35
+             C915,8 855,8 815,28
+             C770,4 670,4 625,28
+             C585,8 525,8 480,35
+             C450,12 395,12 365,45
+             C325,32 280,55 275,95
+             C235,95 200,130 210,165
+             C175,175 155,215 175,245
+             C155,260 120,285 120,330
+             L120,900 L0,900 Z"
+          fill="url(#archStone)" stroke="#ffe8c2" stroke-width="4"/>
+    <path d="M142,900 L142,338 C142,296 175,274 194,258 C176,228 194,192 228,182 C218,148 250,116 288,116 C294,78 336,56 374,68 C402,38 454,38 484,58 C526,32 582,32 620,52 C664,28 776,28 820,52 C858,32 914,32 956,58 C986,38 1038,38 1066,68 C1104,56 1146,78 1152,116 C1190,116 1222,148 1212,182 C1246,192 1264,228 1246,258 C1265,274 1298,296 1298,338 L1298,900"
+          fill="none" stroke="#fff2d6" stroke-width="3" opacity="0.7"/>
+  </svg>
+
+  <!-- Subtle Mandala Watermark Behind Wheel -->
+  <svg class="mandala-bg" viewBox="0 0 600 600" aria-hidden="true">
+    <g transform="translate(300,300)" fill="none" stroke="#b97b38" stroke-width="1.6">
+      <circle r="285" stroke-dasharray="6 6"/>
+      <circle r="268" stroke-width="2.2"/>
+      <circle r="218"/>
+      <circle r="165" stroke-dasharray="4 5"/>
+      <circle r="112"/>
+      <g id="mandalaPetals"></g>
+    </g>
+  </svg>
+
+  <!-- Floating Golden Sparkles -->
+  <div class="sparkles" id="sparkles" aria-hidden="true"></div>
+
+  <!-- Hanging Green Vines (Top-Left & Top-Right) -->
+  <svg class="vines-corner left" viewBox="0 0 240 400" aria-hidden="true">
+    <g stroke="#395729" stroke-width="2.5" fill="none">
+      <path d="M22,-10 Q32,120 18,295"/>
+      <path d="M58,-10 Q74,140 52,345"/>
+      <path d="M98,-10 Q106,95 92,235"/>
+      <path d="M142,-10 Q148,68 134,165"/>
+    </g>
+    <g id="vineLeaves"></g>
+  </svg>
+  <svg class="vines-corner right" viewBox="0 0 240 400" aria-hidden="true">
+    <g stroke="#395729" stroke-width="2.5" fill="none">
+      <path d="M22,-10 Q32,120 18,295"/>
+      <path d="M58,-10 Q74,140 52,345"/>
+      <path d="M98,-10 Q106,95 92,235"/>
+      <path d="M142,-10 Q148,68 134,165"/>
+    </g>
+    <g id="vineLeavesRight"></g>
+  </svg>
+
+  <!-- Glossy Temple Floor -->
+  <div class="temple-floor" aria-hidden="true"></div>
+
+  <!-- Lush Lotus Plants at Bottom-Left & Bottom-Right -->
+  <svg class="lotus-plant left" viewBox="0 0 280 280" aria-hidden="true">
+    <!-- Broad lotus leaves -->
+    <g stroke="#294722" stroke-width="2">
+      <ellipse cx="76" cy="216" rx="64" ry="26" transform="rotate(-18 76 216)" fill="#4d7639"/>
+      <ellipse cx="148" cy="224" rx="68" ry="25" transform="rotate(14 148 224)" fill="#3d632d"/>
+      <ellipse cx="110" cy="240" rx="74" ry="24" fill="#5a8643"/>
+      <path d="M104,242 Q115,175 130,136" stroke="#4a7335" stroke-width="5" fill="none"/>
+      <path d="M72,235 Q68,195 62,174" stroke="#4a7335" stroke-width="4" fill="none"/>
+    </g>
+    <!-- Lotus bud on left -->
+    <g transform="translate(60,168) rotate(-18)">
+      <path d="M0,-24 C12,-10 12,10 0,18 C-12,10 -12,-10 0,-24 Z" fill="#f7a399" stroke="#c86862" stroke-width="1.5"/>
+      <path d="M-9,-12 C-15,0 -10,14 0,18 C-4,6 -5,-4 -9,-12 Z" fill="#e87d78"/>
+      <path d="M9,-12 C15,0 10,14 0,18 C4,6 5,-4 9,-12 Z" fill="#f9bdb3"/>
+    </g>
+    <!-- Full blooming pink-peach lotus -->
+    <g transform="translate(132,134)">
+      <!-- Outer back petals -->
+      <path d="M0,-58 C18,-28 18,12 0,26 C-18,12 -18,-28 0,-58 Z" fill="#f6a094" stroke="#c96a63" stroke-width="1.5"/>
+      <path d="M-24,-50 C-4,-24 -2,12 -10,26 C-28,16 -36,-20 -24,-50 Z" fill="#f4978b" stroke="#c96a63" stroke-width="1.5"/>
+      <path d="M24,-50 C36,-20 28,16 10,26 C2,12 4,-24 24,-50 Z" fill="#f8afa3" stroke="#c96a63" stroke-width="1.5"/>
+      <!-- Mid spread petals -->
+      <path d="M-46,-32 C-18,-18 -8,10 -14,27 C-38,24 -54,-2 -46,-32 Z" fill="#f9b5a8" stroke="#c96a63" stroke-width="1.5"/>
+      <path d="M46,-32 C54,-2 38,24 14,27 C8,10 18,-18 46,-32 Z" fill="#fbc4b8" stroke="#c96a63" stroke-width="1.5"/>
+      <!-- Lower wide petals -->
+      <path d="M-62,-8 C-30,-6 -14,12 -16,28 C-44,32 -66,14 -62,-8 Z" fill="#f39489" stroke="#c96a63" stroke-width="1.5"/>
+      <path d="M62,-8 C66,14 44,32 16,28 C14,12 30,-6 62,-8 Z" fill="#f7a99d" stroke="#c96a63" stroke-width="1.5"/>
+      <!-- Front inner petals & golden center -->
+      <ellipse cx="0" cy="14" rx="14" ry="8" fill="#f5b849" stroke="#b9771f" stroke-width="1.5"/>
+      <path d="M-18,4 C-8,-14 8,-14 18,4 C12,22 -12,22 -18,4 Z" fill="#fccdc2" stroke="#c96a63" stroke-width="1.5"/>
+    </g>
+  </svg>
+
+  <svg class="lotus-plant right" viewBox="0 0 280 280" aria-hidden="true">
+    <g stroke="#294722" stroke-width="2">
+      <ellipse cx="76" cy="216" rx="64" ry="26" transform="rotate(-18 76 216)" fill="#4d7639"/>
+      <ellipse cx="148" cy="224" rx="68" ry="25" transform="rotate(14 148 224)" fill="#3d632d"/>
+      <ellipse cx="110" cy="240" rx="74" ry="24" fill="#5a8643"/>
+      <path d="M104,242 Q115,175 130,136" stroke="#4a7335" stroke-width="5" fill="none"/>
+      <path d="M72,235 Q68,195 62,174" stroke="#4a7335" stroke-width="4" fill="none"/>
+    </g>
+    <g transform="translate(60,168) rotate(-18)">
+      <path d="M0,-24 C12,-10 12,10 0,18 C-12,10 -12,-10 0,-24 Z" fill="#f7a399" stroke="#c86862" stroke-width="1.5"/>
+      <path d="M-9,-12 C-15,0 -10,14 0,18 C-4,6 -5,-4 -9,-12 Z" fill="#e87d78"/>
+      <path d="M9,-12 C15,0 10,14 0,18 C4,6 5,-4 9,-12 Z" fill="#f9bdb3"/>
+    </g>
+    <g transform="translate(132,134)">
+      <path d="M0,-58 C18,-28 18,12 0,26 C-18,12 -18,-28 0,-58 Z" fill="#f6a094" stroke="#c96a63" stroke-width="1.5"/>
+      <path d="M-24,-50 C-4,-24 -2,12 -10,26 C-28,16 -36,-20 -24,-50 Z" fill="#f4978b" stroke="#c96a63" stroke-width="1.5"/>
+      <path d="M24,-50 C36,-20 28,16 10,26 C2,12 4,-24 24,-50 Z" fill="#f8afa3" stroke="#c96a63" stroke-width="1.5"/>
+      <path d="M-46,-32 C-18,-18 -8,10 -14,27 C-38,24 -54,-2 -46,-32 Z" fill="#f9b5a8" stroke="#c96a63" stroke-width="1.5"/>
+      <path d="M46,-32 C54,-2 38,24 14,27 C8,10 18,-18 46,-32 Z" fill="#fbc4b8" stroke="#c96a63" stroke-width="1.5"/>
+      <path d="M-62,-8 C-30,-6 -14,12 -16,28 C-44,32 -66,14 -62,-8 Z" fill="#f39489" stroke="#c96a63" stroke-width="1.5"/>
+      <path d="M62,-8 C66,14 44,32 16,28 C14,12 30,-6 62,-8 Z" fill="#f7a99d" stroke="#c96a63" stroke-width="1.5"/>
+      <ellipse cx="0" cy="14" rx="14" ry="8" fill="#f5b849" stroke="#b9771f" stroke-width="1.5"/>
+      <path d="M-18,4 C-8,-14 8,-14 18,4 C12,22 -12,22 -18,4 Z" fill="#fccdc2" stroke="#c96a63" stroke-width="1.5"/>
+    </g>
+  </svg>
+
+  <main>
+    <!-- Ornate Scalloped / Lobed Golden-Cream Header Plaque -->
+    <header class="header-plaque-wrap">
+      <svg class="plaque-svg-bg" viewBox="0 0 760 185" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="plaqueFill" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f6d59e"/>
+            <stop offset="48%" stop-color="#fff3d6"/>
+            <stop offset="100%" stop-color="#f1cb8e"/>
+          </linearGradient>
+          <linearGradient id="plaqueGoldBorder" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#fff2b8"/>
+            <stop offset="50%" stop-color="#cc8b33"/>
+            <stop offset="100%" stop-color="#8f5419"/>
+          </linearGradient>
+        </defs>
+        <!-- Scalloped / lobed temple cartouche silhouette -->
+        <path d="M380,6
+                 C430,6 462,24 475,46
+                 L682,46
+                 C724,46 750,74 750,108
+                 C750,144 724,174 682,174
+                 L78,174
+                 C36,174 10,144 10,108
+                 C10,74 36,46 78,46
+                 L285,46
+                 C298,24 330,6 380,6 Z"
+              fill="url(#plaqueFill)" stroke="url(#plaqueGoldBorder)" stroke-width="5"/>
+        <path d="M380,14
+                 C425,14 455,30 468,53
+                 L680,53
+                 C716,53 740,78 740,108
+                 C740,140 716,166 680,166
+                 L80,166
+                 C44,166 20,140 20,108
+                 C20,78 44,53 80,53
+                 L292,53
+                 C305,30 335,14 380,14 Z"
+              fill="none" stroke="#fff5d6" stroke-width="2.5"/>
+      </svg>
+
+      <div class="header-content">
+        <div class="title-row">
+          <!-- Left Lotus Line-Art Motif -->
+          <svg class="plaque-lotus" viewBox="0 0 110 74" aria-hidden="true">
+            <g fill="none" stroke="#b97829" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M55,58 C40,42 42,20 55,10 C68,20 70,42 55,58 Z"/>
+              <path d="M55,58 C34,48 24,30 31,17 C43,22 50,38 55,58 Z"/>
+              <path d="M55,58 C76,48 86,30 79,17 C67,22 60,38 55,58 Z"/>
+              <path d="M55,58 C26,56 10,43 13,30 C27,31 41,42 55,58 Z"/>
+              <path d="M55,58 C84,56 100,43 97,30 C83,31 69,42 55,58 Z"/>
+              <path d="M22,63 Q55,68 88,63"/>
+            </g>
+          </svg>
+
+          <h1>The Four <span>Purusharthas</span></h1>
+
+          <!-- Right Lotus Line-Art Motif -->
+          <svg class="plaque-lotus" viewBox="0 0 110 74" aria-hidden="true">
+            <g fill="none" stroke="#b97829" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M55,58 C40,42 42,20 55,10 C68,20 70,42 55,58 Z"/>
+              <path d="M55,58 C34,48 24,30 31,17 C43,22 50,38 55,58 Z"/>
+              <path d="M55,58 C76,48 86,30 79,17 C67,22 60,38 55,58 Z"/>
+              <path d="M55,58 C26,56 10,43 13,30 C27,31 41,42 55,58 Z"/>
+              <path d="M55,58 C84,56 100,43 97,30 C83,31 69,42 55,58 Z"/>
+              <path d="M22,63 Q55,68 88,63"/>
+            </g>
+          </svg>
+        </div>
+
+        <div class="subtitle-row">
+          <p>Live with Balance. Grow with Purpose.</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- Wheel & Stepped Golden Pedestal Stage -->
+    <section class="wheel-stage" aria-label="Purusharthas Fortune Wheel">
+      <div class="wheel-assembly" id="wheelAssembly">
+        <canvas id="wheelCanvas" width="960" height="960" aria-label="Interactive four-segment wheel: Dharma, Artha, Kama, Moksha"></canvas>
+        <div class="rim-bulbs" id="rimBulbs" aria-hidden="true"></div>
+
+        <!-- Golden Teardrop Pointer at Top Center -->
+        <div class="top-pointer" id="topPointer" aria-hidden="true">
+          <svg viewBox="0 0 72 102">
+            <defs>
+              <linearGradient id="pointerOuter" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fff4b5"/>
+                <stop offset="45%" stop-color="#e39d34"/>
+                <stop offset="100%" stop-color="#874512"/>
+              </linearGradient>
+              <linearGradient id="pointerInner" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fffbe0"/>
+                <stop offset="55%" stop-color="#f2b84b"/>
+                <stop offset="100%" stop-color="#b5681d"/>
+              </linearGradient>
+            </defs>
+            <path d="M36,4 C15,4 5,20 10,41 L36,96 L62,41 C67,20 57,4 36,4 Z"
+                  fill="url(#pointerOuter)" stroke="#7a3d10" stroke-width="2.5"/>
+            <path d="M36,11 C21,11 14,23 18,39 L36,78 L54,39 C58,23 51,11 36,11 Z"
+                  fill="url(#pointerInner)" stroke="#fff3be" stroke-width="2"/>
+            <ellipse cx="30" cy="25" rx="5.5" ry="9" transform="rotate(-14 30 25)" fill="#ffffff" opacity="0.72"/>
+          </svg>
+        </div>
+
+        <!-- Glowing Circular Center SPIN Button -->
+        <button type="button" class="center-spin-btn" id="centerSpinBtn" aria-label="Spin the wheel">SPIN</button>
+      </div>
+
+      <!-- Stepped Circular Golden Pedestal Base -->
+      <div class="pedestal-base" aria-hidden="true">
+        <div class="pedestal-tier-bottom"></div>
+        <div class="pedestal-tier-top"></div>
+      </div>
+    </section>
+
+    <!-- Maroon Pill-Shaped CTA Button -->
+    <button type="button" class="cta-spin-btn" id="ctaSpinBtn">
+      <span class="cta-dash" aria-hidden="true">—</span>
+      <!-- Crisp white hand-tap icon with radiating click lines -->
+      <svg class="hand-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <g stroke="#fff6df" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="15" y1="2.5" x2="15" y2="5.5"/>
+          <line x1="9" y1="5" x2="11" y2="7"/>
+          <line x1="21" y1="5" x2="19" y2="7"/>
+          <line x1="7" y1="10.5" x2="10" y2="10.5"/>
+          <line x1="20" y1="10.5" x2="23" y2="10.5"/>
+          <path d="M13,18 L13,9.5 C13,8.1 14.1,7 15.5,7 C16.9,7 18,8.1 18,9.5 L18,16.5
+                   C18.5,15.8 19.3,15.4 20.2,15.4 C21.5,15.4 22.5,16.4 22.5,17.7
+                   C23,17.2 23.7,16.9 24.5,16.9 C25.8,16.9 26.8,17.9 26.8,19.2
+                   C27.3,18.9 27.9,18.7 28.5,18.7 C29.8,18.7 30.8,19.7 30.8,21 L30.8,25.5
+                   C30.8,30.2 27.2,33.5 22.4,33.5 L18.5,33.5 C15.2,33.5 12.6,31.6 10.8,28.6
+                   L7.8,23.5 C7.1,22.3 7.5,20.8 8.7,20.1 C9.8,19.5 11.2,19.8 11.9,20.9 L13,22.6 Z"/>
+        </g>
+      </svg>
+      <span>Tap to Spin the Wheel</span>
+      <span class="cta-dash" aria-hidden="true">—</span>
+    </button>
+
+    <!-- Result Card Underneath -->
+    <div class="result-card" id="resultCard" aria-live="polite">
+      <span class="result-kicker" id="resultKicker">Your Sacred Compass</span>
+      <span class="result-title" id="resultTitle">Discover Your Focus</span>
+      <span class="result-meaning" id="resultMeaning">Tap the wheel or button above to reveal which of the Four Purusharthas guides your path today.</span>
+    </div>
+  </main>
+
+  <!-- Full-Screen Party Popper & Confetti Layer -->
+  <canvas id="confettiCanvas" aria-hidden="true"></canvas>
+
+  <!-- Celebratory Zoomed-In Winner Reveal Overlay -->
+  <div class="winner-overlay" id="winnerOverlay" role="dialog" aria-modal="true" aria-labelledby="winnerName">
+    <div class="winner-modal" id="winnerModal">
+      <button type="button" class="winner-close-x" id="winnerCloseX" aria-label="Close reveal">&times;</button>
+      <span class="winner-badge">Your Purushartha Revealed</span>
+      <div class="winner-emblem-ring">
+        <canvas id="winnerEmblemCanvas" width="240" height="240" aria-hidden="true"></canvas>
+      </div>
+      <h2 class="winner-name" id="winnerName">Dharma</h2>
+      <div class="winner-sanskrit-sub" id="winnerSanskritSub">Righteousness • Duty • Moral Order</div>
+      <div class="winner-divider"></div>
+      <p class="winner-desc" id="winnerDesc">Align your actions with truth, integrity, and higher purpose.</p>
+      <div class="winner-actions">
+        <button type="button" class="winner-spin-again" id="winnerSpinAgain">Spin Again</button>
+        <button type="button" class="winner-keep-btn" id="winnerKeepBtn">View Wheel</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  // Populate decorative mandala petals, vine leaves, sparkles, and 24 rim light bulbs
+  const mandalaPetals = document.getElementById('mandalaPetals');
+  if (mandalaPetals) {
+    for (let i = 0; i < 16; i++) {
+      const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      p.setAttribute('d', 'M0,-268 C22,-225 22,-185 0,-165 C-22,-185 -22,-225 0,-268 Z');
+      p.setAttribute('transform', `rotate(${i * 22.5})`);
+      mandalaPetals.appendChild(p);
+    }
+  }
+
+  ['vineLeaves', 'vineLeavesRight'].forEach(id => {
+    const group = document.getElementById(id);
+    if (!group) return;
+    const stems = [
+      { x: 22, maxY: 285 },
+      { x: 58, maxY: 335 },
+      { x: 98, maxY: 225 },
+      { x: 142, maxY: 155 }
+    ];
+    stems.forEach(st => {
+      for (let y = 18; y < st.maxY; y += 26) {
+        const dir = (y / 26) % 2 === 0 ? 1 : -1;
+        const leaf = document.createElementNS('http://www.w3.org/2000/svg', 'ellipse');
+        leaf.setAttribute('cx', st.x + dir * 10);
+        leaf.setAttribute('cy', y);
+        leaf.setAttribute('rx', '11');
+        leaf.setAttribute('ry', '5.5');
+        leaf.setAttribute('transform', `rotate(${dir * 32} ${st.x + dir * 10} ${y})`);
+        leaf.setAttribute('fill', dir > 0 ? '#4f7a38' : '#3d6329');
+        leaf.setAttribute('stroke', '#2a471b');
+        leaf.setAttribute('stroke-width', '1');
+        group.appendChild(leaf);
+      }
+    });
+  });
+
+  const sparklesEl = document.getElementById('sparkles');
+  if (sparklesEl) {
+    for (let i = 0; i < 24; i++) {
+      const s = document.createElement('span');
+      const sz = 4 + (i % 4) * 2.5;
+      s.style.width = `${sz}px`;
+      s.style.height = `${sz}px`;
+      s.style.left = `${(i * 37 + 11) % 96}%`;
+      s.style.top = `${(i * 53 + 7) % 88}%`;
+      s.style.setProperty('--dur', `${2.8 + (i % 5) * 0.7}s`);
+      s.style.setProperty('--del', `${(i % 7) * 0.4}s`);
+      sparklesEl.appendChild(s);
+    }
+  }
+
+  const rimBulbs = document.getElementById('rimBulbs');
+  const wheelAssembly = document.getElementById('wheelAssembly');
+  function updateBulbRadius() {
+    if (!wheelAssembly) return;
+    const rPx = wheelAssembly.offsetWidth / 2 - 7;
+    wheelAssembly.style.setProperty('--bulb-r', `${rPx}px`);
+  }
+  if (rimBulbs) {
+    for (let i = 0; i < 24; i++) {
+      const bulb = document.createElement('i');
+      bulb.style.setProperty('--idx', i);
+      rimBulbs.appendChild(bulb);
+    }
+    updateBulbRadius();
+    window.addEventListener('resize', updateBulbRadius);
+  }
+
+  // Web Audio API Synthesizer (lazy initialization on user gesture)
+  let audioCtx = null;
+  function getAudioCtx() {
+    if (!audioCtx) {
+      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+      if (AudioContextClass) {
+        audioCtx = new AudioContextClass();
+      }
+    }
+    if (audioCtx && audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(() => {});
+    }
+    return audioCtx;
+  }
+
+  function playTickSound() {
+    try {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(760, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(240, ctx.currentTime + 0.045);
+      gain.gain.setValueAtTime(0.09, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.05);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.055);
+    } catch (_) {}
+  }
+
+  function playWinChime() {
+    try {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      notes.forEach((freq, idx) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        const start = ctx.currentTime + idx * 0.09;
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.001, start);
+        gain.gain.linearRampToValueAtTime(0.11, start + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0008, start + 0.85);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + 0.88);
+      });
+    } catch (_) {}
+  }
+
+  // Synthesized Party Popper Burst ("Pop!" + sparkling shimmer)
+  function playPopperSound() {
+    try {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+
+      // Crisp low-to-mid pop thump
+      const osc = ctx.createOscillator();
+      const popGain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(210, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(52, ctx.currentTime + 0.14);
+      popGain.gain.setValueAtTime(0.28, ctx.currentTime);
+      popGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.15);
+      osc.connect(popGain);
+      popGain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.16);
+
+      // White-noise confetti paper burst
+      const bufferSize = Math.floor(ctx.sampleRate * 0.22);
+      const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        output[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.055));
+      }
+      const whiteNoise = ctx.createBufferSource();
+      whiteNoise.buffer = noiseBuffer;
+
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'bandpass';
+      filter.frequency.setValueAtTime(1400, ctx.currentTime);
+      filter.Q.setValueAtTime(0.9, ctx.currentTime);
+
+      const noiseGain = ctx.createGain();
+      noiseGain.gain.setValueAtTime(0.26, ctx.currentTime);
+      noiseGain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+
+      whiteNoise.connect(filter);
+      filter.connect(noiseGain);
+      noiseGain.connect(ctx.destination);
+      whiteNoise.start();
+    } catch (_) {}
+  }
+
+  // Full-screen Party Popper Confetti Engine
+  const confettiCanvas = document.getElementById('confettiCanvas');
+  const cCtx = confettiCanvas.getContext('2d');
+  let confettiParticles = [];
+  let confettiAnimId = null;
+
+  function resizeConfettiCanvas() {
+    confettiCanvas.width = window.innerWidth;
+    confettiCanvas.height = window.innerHeight;
+  }
+  resizeConfettiCanvas();
+  window.addEventListener('resize', resizeConfettiCanvas);
+
+  function launchPartyPoppers() {
+    resizeConfettiCanvas();
+    const w = confettiCanvas.width;
+    const h = confettiCanvas.height;
+    const palette = [
+      '#ffd866', '#ff9f1c', '#e63946', '#ff758f',
+      '#2ec4b6', '#9b5de5', '#fff3b0', '#f15bb5'
+    ];
+
+    // Fire twin cannons from bottom-left & bottom-right corners + celebratory crown burst
+    const cannons = [
+      { x: 24, y: h - 24, baseAngle: -Math.PI * 0.34, spread: 0.42, count: 75, speedMin: 13, speedMax: 25 },
+      { x: w - 24, y: h - 24, baseAngle: -Math.PI * 0.66, spread: 0.42, count: 75, speedMin: 13, speedMax: 25 },
+      { x: w * 0.5, y: h * 0.44, baseAngle: -Math.PI * 0.5, spread: Math.PI * 2, count: 55, speedMin: 6, speedMax: 16 }
+    ];
+
+    cannons.forEach(cannon => {
+      for (let i = 0; i < cannon.count; i++) {
+        const angle = cannon.baseAngle + (Math.random() - 0.5) * cannon.spread;
+        const speed = cannon.speedMin + Math.random() * (cannon.speedMax - cannon.speedMin);
+        const shapes = ['ribbon', 'rect', 'circle', 'star'];
+        confettiParticles.push({
+          x: cannon.x,
+          y: cannon.y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          size: 6 + Math.random() * 7,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          shape: shapes[Math.floor(Math.random() * shapes.length)],
+          rotation: Math.random() * Math.PI * 2,
+          vRot: (Math.random() - 0.5) * 0.28,
+          wobble: Math.random() * Math.PI * 2,
+          wobbleSpeed: 0.08 + Math.random() * 0.1,
+          gravity: 0.34 + Math.random() * 0.12,
+          drag: 0.985,
+          alpha: 1,
+          decay: 0.0055 + Math.random() * 0.0045
+        });
+      }
+    });
+
+    if (!confettiAnimId) {
+      animateConfetti();
+    }
+  }
+
+  function animateConfetti() {
+    cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+
+    for (let i = confettiParticles.length - 1; i >= 0; i--) {
+      const p = confettiParticles[i];
+      p.vx *= p.drag;
+      p.vy = p.vy * p.drag + p.gravity;
+      p.wobble += p.wobbleSpeed;
+      p.x += p.vx + Math.sin(p.wobble) * 1.4;
+      p.y += p.vy;
+      p.rotation += p.vRot;
+      p.alpha -= p.decay;
+
+      if (p.alpha <= 0 || p.y > confettiCanvas.height + 40) {
+        confettiParticles.splice(i, 1);
+        continue;
+      }
+
+      cCtx.save();
+      cCtx.globalAlpha = Math.max(0, p.alpha);
+      cCtx.translate(p.x, p.y);
+      cCtx.rotate(p.rotation);
+      cCtx.fillStyle = p.color;
+
+      if (p.shape === 'ribbon') {
+        cCtx.fillRect(-p.size * 0.9, -p.size * 0.28, p.size * 1.8, p.size * 0.56);
+      } else if (p.shape === 'rect') {
+        cCtx.fillRect(-p.size * 0.5, -p.size * 0.5, p.size, p.size * 0.75);
+      } else if (p.shape === 'circle') {
+        cCtx.beginPath();
+        cCtx.arc(0, 0, p.size * 0.45, 0, Math.PI * 2);
+        cCtx.fill();
+      } else {
+        // 4-point sparkle star
+        const r = p.size * 0.65;
+        cCtx.beginPath();
+        cCtx.moveTo(0, -r);
+        cCtx.quadraticCurveTo(0, 0, r, 0);
+        cCtx.quadraticCurveTo(0, 0, 0, r);
+        cCtx.quadraticCurveTo(0, 0, -r, 0);
+        cCtx.quadraticCurveTo(0, 0, 0, -r);
+        cCtx.fill();
+      }
+
+      cCtx.restore();
+    }
+
+    if (confettiParticles.length > 0) {
+      confettiAnimId = requestAnimationFrame(animateConfetti);
+    } else {
+      confettiAnimId = null;
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    }
+  }
+
+  // Canvas Setup & Custom Illustrations matching photo
+  const canvas = document.getElementById('wheelCanvas');
+  const ctx = canvas.getContext('2d');
+  const cx = 480, cy = 480, radius = 456;
+
+  // Segments ordered clockwise starting from top-left quadrant (180° to 270°)
+  const segments = [
+    {
+      id: 'dharma',
+      name: 'Dharma',
+      startAngle: Math.PI,
+      endAngle: Math.PI * 1.5,
+      centerAngle: Math.PI * 1.25, // 225° (Top-Left)
+      cInner: '#ffe9a8',
+      cMid: '#f6be61',
+      cOuter: '#e39638',
+      ink: '#3a1a12',
+      flourish: '#9c5a1f',
+      kicker: 'Righteousness • Duty • Moral Order',
+      meaning: 'Align your actions with truth, integrity, and higher purpose. Walk the path of wisdom and harmony today.'
+    },
+    {
+      id: 'artha',
+      name: 'Artha',
+      startAngle: Math.PI * 1.5,
+      endAngle: Math.PI * 2,
+      centerAngle: Math.PI * 1.75, // 315° (Top-Right)
+      cInner: '#d8e3be',
+      cMid: '#9eb182',
+      cOuter: '#7d9364',
+      ink: '#22381c',
+      flourish: '#4b663e',
+      kicker: 'Prosperity • Abundance • Meaningful Work',
+      meaning: 'Cultivate sustainable abundance, clarity of enterprise, and purposeful resources to support yourself and others.'
+    },
+    {
+      id: 'moksha',
+      name: 'Moksha',
+      startAngle: 0,
+      endAngle: Math.PI * 0.5,
+      centerAngle: Math.PI * 0.25, // 45° (Bottom-Right)
+      cInner: '#e4d4f0',
+      cMid: '#b596c9',
+      cOuter: '#9373ab',
+      ink: '#311c45',
+      flourish: '#5d3e78',
+      kicker: 'Inner Peace • Spiritual Freedom • Awakening',
+      meaning: 'Release attachment, quiet the mind, and rest in serene awareness and timeless inner liberation.'
+    },
+    {
+      id: 'kama',
+      name: 'Kama',
+      startAngle: Math.PI * 0.5,
+      endAngle: Math.PI,
+      centerAngle: Math.PI * 0.75, // 135° (Bottom-Left)
+      cInner: '#ffd1d9',
+      cMid: '#f28799',
+      cOuter: '#df657b',
+      ink: '#4d1526',
+      flourish: '#8f304b',
+      kicker: 'Joy • Love • Aesthetic Fulfillment',
+      meaning: 'Embrace heartfelt connection, beauty, gratitude, and the wholesome joys that nourish your spirit.'
+    }
+  ];
+
+  // Draw ornate lotus filigree flourish under each segment title
+  function drawLotusFlourish(x, y, color) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.strokeStyle = color;
+    ctx.fillStyle = color;
+    ctx.lineWidth = 2.4;
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+
+    // Center mini lotus
+    ctx.beginPath();
+    ctx.moveTo(0, 4);
+    ctx.quadraticCurveTo(-9, -10, 0, -20);
+    ctx.quadraticCurveTo(9, -10, 0, 4);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(0, 4);
+    ctx.quadraticCurveTo(-18, -5, -15, -16);
+    ctx.quadraticCurveTo(-5, -13, 0, 4);
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.moveTo(0, 4);
+    ctx.quadraticCurveTo(18, -5, 15, -16);
+    ctx.quadraticCurveTo(5, -13, 0, 4);
+    ctx.stroke();
+
+    // Side scroll curves
+    [-1, 1].forEach(dir => {
+      ctx.beginPath();
+      ctx.moveTo(dir * 16, 2);
+      ctx.bezierCurveTo(dir * 38, 12, dir * 56, -8, dir * 76, 1);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(dir * 81, 1, 2.5, 0, Math.PI * 2);
+      ctx.fill();
+    });
+
+    ctx.restore();
+  }
+
+  // 1. Dharma: Detailed Golden Balance Scale Illustration
+  function drawDharmaScale(x, y) {
+    ctx.save();
+    ctx.translate(x, y);
+
+    const goldGrad = ctx.createLinearGradient(-75, -80, 75, 65);
+    goldGrad.addColorStop(0, '#fff3b8');
+    goldGrad.addColorStop(0.35, '#d9952a');
+    goldGrad.addColorStop(0.7, '#8f4f14');
+    goldGrad.addColorStop(1, '#f4c057');
+
+    ctx.strokeStyle = '#5a2d0c';
+    ctx.fillStyle = goldGrad;
+    ctx.lineWidth = 2.2;
+
+    // Stepped pedestal base of scale
+    ctx.beginPath();
+    ctx.roundRect(-42, 46, 84, 11, 5);
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.roundRect(-28, 36, 56, 11, 4);
+    ctx.fill();
+    ctx.stroke();
+
+    // Central ornate pillar
+    ctx.beginPath();
+    ctx.moveTo(-7, 36);
+    ctx.lineTo(-4, -56);
+    ctx.lineTo(4, -56);
+    ctx.lineTo(7, 36);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    // Decorative collar rings on pillar
+    [-22, 6].forEach(ry => {
+      ctx.beginPath();
+      ctx.ellipse(0, ry, 9, 4, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    });
+
+    // Top finial spire
+    ctx.beginPath();
+    ctx.moveTo(0, -78);
+    ctx.quadraticCurveTo(10, -64, 0, -54);
+    ctx.quadraticCurveTo(-10, -64, 0, -78);
+    ctx.fill();
+    ctx.stroke();
+
+    // Curved crossbar beam
+    ctx.beginPath();
+    ctx.moveTo(-74, -46);
+    ctx.quadraticCurveTo(-36, -58, 0, -50);
+    ctx.quadraticCurveTo(36, -58, 74, -46);
+    ctx.quadraticCurveTo(36, -47, 0, -42);
+    ctx.quadraticCurveTo(-36, -47, -74, -46);
+    ctx.fill();
+    ctx.stroke();
+
+    // Hanging chains & weighing pans on left and right
+    [-70, 70].forEach(px => {
+      // Top ring
+      ctx.beginPath();
+      ctx.arc(px, -43, 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Three suspension chains
+      ctx.strokeStyle = '#6b3810';
+      ctx.lineWidth = 2;
+      [-26, 0, 26].forEach(dx => {
+        ctx.beginPath();
+        ctx.moveTo(px, -40);
+        ctx.lineTo(px + dx, 14);
+        ctx.stroke();
+      });
+
+      // Dish pan
+      ctx.strokeStyle = '#5a2d0c';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(px - 31, 14);
+      ctx.quadraticCurveTo(px, 31, px + 31, 14);
+      ctx.quadraticCurveTo(px, 20, px - 31, 14);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.ellipse(px, 14, 31, 5.5, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffe596';
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = goldGrad;
+    });
+
+    ctx.restore();
+  }
+
+  // 2. Artha: Detailed Stacked 3D Golden Coins Illustration
+  function drawArthaCoins(x, y) {
+    ctx.save();
+    ctx.translate(x, y);
+
+    function drawCoinStack(sx, baseY, count, rx, ry) {
+      for (let i = 0; i < count; i++) {
+        const cyCoin = baseY - i * 16;
+
+        // Coin cylindrical side wall
+        const sideGrad = ctx.createLinearGradient(sx - rx, cyCoin, sx + rx, cyCoin);
+        sideGrad.addColorStop(0, '#9e5c14');
+        sideGrad.addColorStop(0.3, '#f7c852');
+        sideGrad.addColorStop(0.65, '#d48c22');
+        sideGrad.addColorStop(1, '#85490d');
+
+        ctx.fillStyle = sideGrad;
+        ctx.strokeStyle = '#6e3c0b';
+        ctx.lineWidth = 1.8;
+
+        ctx.beginPath();
+        ctx.moveTo(sx - rx, cyCoin - 6);
+        ctx.lineTo(sx - rx, cyCoin + 5);
+        ctx.ellipse(sx, cyCoin + 5, rx, ry, 0, Math.PI, 0, true);
+        ctx.lineTo(sx + rx, cyCoin - 6);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        // Ridged vertical coin edge notches
+        ctx.strokeStyle = 'rgba(110, 60, 11, 0.45)';
+        ctx.lineWidth = 1.2;
+        for (let nx = -rx + 7; nx <= rx - 7; nx += 7) {
+          ctx.beginPath();
+          ctx.moveTo(sx + nx, cyCoin - 2);
+          ctx.lineTo(sx + nx, cyCoin + 7);
+          ctx.stroke();
+        }
+
+        // Top coin face
+        const faceGrad = ctx.createRadialGradient(sx - 8, cyCoin - 9, 2, sx, cyCoin - 6, rx);
+        faceGrad.addColorStop(0, '#fff7c4');
+        faceGrad.addColorStop(0.55, '#f5c249');
+        faceGrad.addColorStop(1, '#c9821e');
+
+        ctx.fillStyle = faceGrad;
+        ctx.strokeStyle = '#7d460e';
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.ellipse(sx, cyCoin - 6, rx, ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Inner embossed coin rim & motif on top coin
+        if (i === count - 1) {
+          ctx.strokeStyle = '#b67118';
+          ctx.lineWidth = 1.3;
+          ctx.beginPath();
+          ctx.ellipse(sx, cyCoin - 6, rx - 6, ry - 2.5, 0, 0, Math.PI * 2);
+          ctx.stroke();
+
+          ctx.fillStyle = '#a86212';
+          ctx.beginPath();
+          ctx.arc(sx, cyCoin - 6, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+
+    // Back-center tall stack (7 coins), left stack (4 coins), right stack (5 coins), front coin
+    drawCoinStack(4, 34, 6, 32, 11);
+    drawCoinStack(-48, 42, 4, 31, 10.5);
+    drawCoinStack(52, 44, 4, 30, 10.5);
+    drawCoinStack(2, 54, 1, 31, 10.5);
+
+    ctx.restore();
+  }
+
+  // 3. Kama: Detailed Layered Pink Lotus Flower Illustration
+  function drawKamaLotus(x, y) {
+    ctx.save();
+    ctx.translate(x, y);
+
+    function drawPetal(angleDeg, len, wid, cTop, cBot) {
+      ctx.save();
+      ctx.rotate((angleDeg * Math.PI) / 180);
+      const grad = ctx.createLinearGradient(0, -len, 0, 10);
+      grad.addColorStop(0, cTop);
+      grad.addColorStop(0.65, cBot);
+      grad.addColorStop(1, '#b63458');
+
+      ctx.fillStyle = grad;
+      ctx.strokeStyle = '#9e2849';
+      ctx.lineWidth = 1.8;
+
+      ctx.beginPath();
+      ctx.moveTo(0, 14);
+      ctx.bezierCurveTo(-wid, -len * 0.25, -wid * 0.85, -len * 0.78, 0, -len);
+      ctx.bezierCurveTo(wid * 0.85, -len * 0.78, wid, -len * 0.25, 0, 14);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Subtle central petal vein
+      ctx.strokeStyle = 'rgba(255, 224, 232, 0.55)';
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(0, 6);
+      ctx.lineTo(0, -len * 0.78);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // Back outer row
+    drawPetal(-48, 72, 24, '#f89eb2', '#df5478');
+    drawPetal(48, 72, 24, '#f89eb2', '#df5478');
+    drawPetal(-24, 82, 25, '#fbaec0', '#e55f82');
+    drawPetal(24, 82, 25, '#fbaec0', '#e55f82');
+    drawPetal(0, 88, 26, '#ffc2cf', '#ea698b');
+
+    // Wide lower side petals
+    drawPetal(-68, 66, 22, '#f48ca3', '#d4456a');
+    drawPetal(68, 66, 22, '#f48ca3', '#d4456a');
+
+    // Front embracing inner petals
+    drawPetal(-32, 62, 22, '#ffc9d5', '#eb6f90');
+    drawPetal(32, 62, 22, '#ffc9d5', '#eb6f90');
+    drawPetal(-13, 68, 21, '#ffd7e0', '#f07c9b');
+    drawPetal(13, 68, 21, '#ffd7e0', '#f07c9b');
+    drawPetal(0, 64, 20, '#ffe3ea', '#f48ba7');
+
+    // Warm golden stamen glow at base of petals
+    const coreGrad = ctx.createRadialGradient(0, 12, 2, 0, 12, 22);
+    coreGrad.addColorStop(0, '#fff3a8');
+    coreGrad.addColorStop(0.6, '#f4b542');
+    coreGrad.addColorStop(1, 'rgba(244, 181, 66, 0)');
+    ctx.fillStyle = coreGrad;
+    ctx.beginPath();
+    ctx.arc(0, 12, 22, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  // 4. Moksha: Silhouetted Meditating Yogi Seated on a Lotus with Radiating Golden Aura Rings
+  function drawMokshaYogi(x, y) {
+    ctx.save();
+    ctx.translate(x, y);
+
+    // Warm golden aura glow behind yogi
+    const auraGlow = ctx.createRadialGradient(0, -18, 6, 0, -18, 76);
+    auraGlow.addColorStop(0, 'rgba(255, 246, 198, 0.95)');
+    auraGlow.addColorStop(0.45, 'rgba(255, 218, 128, 0.52)');
+    auraGlow.addColorStop(1, 'rgba(255, 218, 128, 0)');
+    ctx.fillStyle = auraGlow;
+    ctx.beginPath();
+    ctx.arc(0, -18, 76, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Concentric radiating golden aura rings
+    [28, 41, 54, 67].forEach((rr, idx) => {
+      ctx.save();
+      ctx.strokeStyle = idx % 2 === 0 ? 'rgba(255, 242, 182, 0.85)' : 'rgba(232, 184, 96, 0.65)';
+      ctx.lineWidth = idx === 0 ? 2.2 : 1.5;
+      if (idx % 2 === 1) ctx.setLineDash([4, 5]);
+      ctx.beginPath();
+      ctx.arc(0, -22, rr, Math.PI * 0.85, Math.PI * 2.15);
+      ctx.stroke();
+      ctx.restore();
+    });
+
+    // Dark violet-indigo lotus throne beneath yogi
+    const seatColor = '#3a224d';
+    ctx.fillStyle = seatColor;
+    ctx.strokeStyle = '#f5d487';
+    ctx.lineWidth = 1.2;
+
+    const seatPetals = [
+      { a: -58, l: 44, w: 13 },
+      { a: 58, l: 44, w: 13 },
+      { a: -34, l: 48, w: 14 },
+      { a: 34, l: 48, w: 14 },
+      { a: -14, l: 50, w: 14 },
+      { a: 14, l: 50, w: 14 },
+      { a: 0, l: 52, w: 15 }
+    ];
+    seatPetals.forEach(p => {
+      ctx.save();
+      ctx.translate(0, 44);
+      ctx.rotate((p.a * Math.PI) / 180);
+      ctx.beginPath();
+      ctx.moveTo(0, 6);
+      ctx.quadraticCurveTo(-p.w, -p.l * 0.5, 0, -p.l);
+      ctx.quadraticCurveTo(p.w, -p.l * 0.5, 0, 6);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+    });
+
+    // Silhouetted meditating yogi in padmasana (lotus pose)
+    ctx.fillStyle = '#331d45';
+    ctx.strokeStyle = '#ffebb5';
+    ctx.lineWidth = 1.4;
+
+    // Top bun (ushnisha) & head
+    ctx.beginPath();
+    ctx.arc(0, -55, 5.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(0, -42, 11.5, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+
+    // Torso, shoulders, arms in dhyana/jnana mudra, and crossed lotus legs
+    ctx.beginPath();
+    ctx.moveTo(-11, -28);
+    ctx.quadraticCurveTo(-24, -24, -27, -10);
+    ctx.quadraticCurveTo(-31, 4, -22, 13);
+    ctx.lineTo(-38, 22);
+    ctx.quadraticCurveTo(-45, 29, -34, 33);
+    ctx.lineTo(34, 33);
+    ctx.quadraticCurveTo(45, 29, 38, 22);
+    ctx.lineTo(22, 13);
+    ctx.quadraticCurveTo(31, 4, 27, -10);
+    ctx.quadraticCurveTo(24, -24, 11, -28);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+
+    ctx.restore();
+  }
+
+  let currentRotation = 0;
+  let isSpinning = false;
+
+  function drawWheel() {
+    ctx.clearRect(0, 0, 960, 960);
+
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(currentRotation);
+
+    // Draw each of the 4 quadrants
+    segments.forEach(seg => {
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.arc(0, 0, radius, seg.startAngle, seg.endAngle);
+      ctx.closePath();
+
+      const grad = ctx.createRadialGradient(0, 0, 35, 0, 0, radius);
+      grad.addColorStop(0, seg.cInner);
+      grad.addColorStop(0.55, seg.cMid);
+      grad.addColorStop(1, seg.cOuter);
+
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Golden metallic divider spoke
+      ctx.lineWidth = 5;
+      ctx.strokeStyle = '#c88b35';
+      ctx.stroke();
+
+      // Position upright illustration, title, and lotus filigree along segment bisector
+      const dist = 248;
+      const sx = Math.cos(seg.centerAngle) * dist;
+      const sy = Math.sin(seg.centerAngle) * dist;
+
+      ctx.save();
+      ctx.translate(sx, sy);
+
+      // Draw custom illustration centered above label
+      if (seg.id === 'dharma') {
+        drawDharmaScale(0, -34);
+      } else if (seg.id === 'artha') {
+        drawArthaCoins(0, -32);
+      } else if (seg.id === 'kama') {
+        drawKamaLotus(0, -26);
+      } else if (seg.id === 'moksha') {
+        drawMokshaYogi(0, -30);
+      }
+
+      // Segment italic serif label
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.font = 'italic 700 52px "Cormorant Garamond", Georgia, serif';
+      ctx.fillStyle = seg.ink;
+      ctx.shadowColor = 'rgba(255, 250, 232, 0.65)';
+      ctx.shadowBlur = 4;
+      ctx.fillText(seg.name, 0, 56);
+      ctx.shadowBlur = 0;
+
+      // Ornate lotus filigree flourish underneath
+      drawLotusFlourish(0, 98, seg.flourish);
+
+      ctx.restore();
+    });
+
+    // Crisp gold highlight lines along the 4 quadrant spokes
+    for (let i = 0; i < 4; i++) {
+      const a = i * (Math.PI / 2);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(Math.cos(a) * radius, Math.sin(a) * radius);
+      ctx.strokeStyle = '#fff0b3';
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+    }
+
+    ctx.restore();
+
+    // Inner metallic gold ring framing the wheel canvas edge
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius - 3, 0, Math.PI * 2);
+    ctx.lineWidth = 10;
+    ctx.strokeStyle = '#9e5d1d';
+    ctx.stroke();
+
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius - 7, 0, Math.PI * 2);
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#ffefad';
+    ctx.stroke();
+  }
+
+  // Interactive Spin Physics (cubic ease-out) + Pointer Tick & Result Display
+  const centerSpinBtn = document.getElementById('centerSpinBtn');
+  const ctaSpinBtn = document.getElementById('ctaSpinBtn');
+  const topPointer = document.getElementById('topPointer');
+  const resultCard = document.getElementById('resultCard');
+  const resultKicker = document.getElementById('resultKicker');
+  const resultTitle = document.getElementById('resultTitle');
+  const resultMeaning = document.getElementById('resultMeaning');
+
+  // Winner Overlay Elements
+  const winnerOverlay = document.getElementById('winnerOverlay');
+  const winnerNameEl = document.getElementById('winnerName');
+  const winnerSanskritSubEl = document.getElementById('winnerSanskritSub');
+  const winnerDescEl = document.getElementById('winnerDesc');
+  const winnerSpinAgainBtn = document.getElementById('winnerSpinAgain');
+  const winnerKeepBtn = document.getElementById('winnerKeepBtn');
+  const winnerCloseX = document.getElementById('winnerCloseX');
+  const winnerEmblemCanvas = document.getElementById('winnerEmblemCanvas');
+  const wCtx = winnerEmblemCanvas.getContext('2d');
+
+  // Render the winning segment's emblem into the zoomed overlay medallion
+  function renderWinnerEmblem(seg) {
+    wCtx.clearRect(0, 0, 240, 240);
+    const bgGrad = wCtx.createRadialGradient(120, 100, 15, 120, 120, 120);
+    bgGrad.addColorStop(0, seg.cInner);
+    bgGrad.addColorStop(0.65, seg.cMid);
+    bgGrad.addColorStop(1, seg.cOuter);
+    wCtx.fillStyle = bgGrad;
+    wCtx.fillRect(0, 0, 240, 240);
+
+    // Temporarily swap main ctx target or draw directly with a scaled wrapper
+    const origCtx = ctx;
+    // Draw directly onto wCtx using a helper transform
+    wCtx.save();
+    wCtx.translate(120, 126);
+    wCtx.scale(1.18, 1.18);
+
+    // Reuse the exact custom vector illustrators by redirecting drawing helpers
+    drawSegmentArtOnContext(wCtx, seg.id);
+    wCtx.restore();
+  }
+
+  function drawSegmentArtOnContext(targetCtx, segId) {
+    // Temporarily bind canvas context methods onto targetCtx by drawing via offscreen slice
+    const off = document.createElement('canvas');
+    off.width = 240;
+    off.height = 240;
+    const oCtx = off.getContext('2d');
+
+    // Capture a clean render of the segment's emblem from our main draw functions
+    const savedTransform = ctx.getTransform();
+    ctx.save();
+    ctx.clearRect(0, 0, 960, 960);
+    if (segId === 'dharma') drawDharmaScale(120, 125);
+    else if (segId === 'artha') drawArthaCoins(120, 118);
+    else if (segId === 'kama') drawKamaLotus(120, 134);
+    else if (segId === 'moksha') drawMokshaYogi(120, 132);
+    oCtx.drawImage(canvas, 0, 0, 240, 240, 0, 0, 240, 240);
+    ctx.restore();
+    ctx.setTransform(savedTransform);
+    drawWheel();
+
+    targetCtx.drawImage(off, -102, -106, 204, 204);
+  }
+
+  function showWinnerOverlay(seg) {
+    winnerNameEl.textContent = seg.name;
+    winnerNameEl.style.color = seg.ink;
+    winnerSanskritSubEl.textContent = seg.kicker;
+    winnerDescEl.textContent = seg.meaning;
+    renderWinnerEmblem(seg);
+    winnerOverlay.classList.add('active');
+  }
+
+  function hideWinnerOverlay() {
+    winnerOverlay.classList.remove('active');
+  }
+
+  winnerCloseX.addEventListener('click', hideWinnerOverlay);
+  winnerKeepBtn.addEventListener('click', hideWinnerOverlay);
+  winnerOverlay.addEventListener('click', (e) => {
+    if (e.target === winnerOverlay) hideWinnerOverlay();
+  });
+  winnerSpinAgainBtn.addEventListener('click', () => {
+    hideWinnerOverlay();
+    setTimeout(spinWheel, 160);
+  });
+
+  function triggerPointerTick() {
+    topPointer.classList.remove('tick');
+    void topPointer.offsetWidth;
+    topPointer.classList.add('tick');
+    playTickSound();
+  }
+
+  function spinWheel() {
+    if (isSpinning) return;
+    hideWinnerOverlay();
+    isSpinning = true;
+    centerSpinBtn.disabled = true;
+    ctaSpinBtn.disabled = true;
+    resultCard.classList.remove('celebrate');
+
+    getAudioCtx();
+
+    // Pick a winning segment & land safely within its central arc (avoiding spoke lines)
+    const winnerIndex = Math.floor(Math.random() * segments.length);
+    const chosen = segments[winnerIndex];
+    const jitter = (Math.random() - 0.5) * (Math.PI * 0.28);
+
+    // Top pointer sits at -Math.PI / 2 (12 o'clock)
+    const desiredMod = (((-Math.PI / 2) - (chosen.centerAngle + jitter)) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+    const currentMod = ((currentRotation % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+    const deltaAngle = (desiredMod - currentMod + Math.PI * 2) % (Math.PI * 2);
+
+    const fullSpins = 6 + Math.floor(Math.random() * 2);
+    const startRotation = currentRotation;
+    const targetRotation = startRotation + fullSpins * Math.PI * 2 + deltaAngle;
+
+    const duration = 4800;
+    const startTime = performance.now();
+    let lastSpokeBucket = Math.floor(startRotation / (Math.PI / 2));
+
+    resultKicker.textContent = 'The Wheel Is Turning...';
+    resultTitle.textContent = 'Seeking Your Path';
+    resultMeaning.textContent = 'Let wisdom, abundance, joy, and peace find their balance.';
+
+    function step(now) {
+      const elapsed = now - startTime;
+      const t = Math.min(1, elapsed / duration);
+      // Cubic ease-out: 1 - (1 - t)^3
+      const eased = 1 - Math.pow(1 - t, 3);
+
+      currentRotation = startRotation + (targetRotation - startRotation) * eased;
+      drawWheel();
+
+      // Detect spoke crossings under the top pointer for tactile tick animation & sound
+      const currentSpokeBucket = Math.floor(currentRotation / (Math.PI / 2));
+      if (currentSpokeBucket !== lastSpokeBucket) {
+        lastSpokeBucket = currentSpokeBucket;
+        triggerPointerTick();
+      }
+
+      if (t < 1) {
+        requestAnimationFrame(step);
+      } else {
+        currentRotation = targetRotation;
+        drawWheel();
+        isSpinning = false;
+        centerSpinBtn.disabled = false;
+        ctaSpinBtn.disabled = false;
+
+        resultKicker.textContent = chosen.kicker;
+        resultTitle.textContent = chosen.name;
+        resultMeaning.textContent = chosen.meaning;
+        resultCard.classList.add('celebrate');
+
+        // Step 1: Immediate Party Popper & Confetti Cannon Burst
+        playPopperSound();
+        launchPartyPoppers();
+
+        // Step 2: Staggered (320ms) Zoomed-In Winner Reveal Overlay + Chime
+        setTimeout(() => {
+          playWinChime();
+          showWinnerOverlay(chosen);
+        }, 320);
+      }
+    }
+
+    requestAnimationFrame(step);
+  }
+
+  centerSpinBtn.addEventListener('click', spinWheel);
+  ctaSpinBtn.addEventListener('click', spinWheel);
+  canvas.addEventListener('click', spinWheel);
+
+  // Initial render once fonts settle
+  drawWheel();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(drawWheel);
+  }
+})();
+</script>
+</body>
+</html>
